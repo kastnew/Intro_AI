@@ -61,4 +61,3 @@ for trip_id, group in stop_times_filtered.groupby("trip_id"):
             except:
                 continue
 print("DONE7")
-ox.plot(G_active)
