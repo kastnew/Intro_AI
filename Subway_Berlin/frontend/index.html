@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berlin Metro Routing - A* TEG</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="header">
+            <h1>Berlin Metro</h1>
+            <p>Tìm đường đi nhanh nhất bằng thuật toán A*</p>
+        </div>
+
+        <div class="controls">
+            <div class="input-group">
+                <label for="departure-time">Giờ khởi hành:</label>
+                <input type="time" id="departure-time" value="08:00">
+            </div>
+            
+            <div id="instruction">
+                <p>💡 <b>Hướng dẫn:</b> Click vào 2 điểm bất kỳ trên bản đồ.</p>
+                <ul>
+                    <li>Click lần 1: Chọn vị trí của bạn</li>
+                    <li>Click lần 2: Chọn đích đến</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="results" class="hidden">
+            <hr>
+            <h3>Tuyến đường gợi ý</h3>
+            <div class="summary">
+                <p>⏱ Thời gian đi: <span id="travel-time">--</span> phút</p>
+                <p>🚉 Số chặng: <span id="total-steps">--</span></p>
+            </div>
+            <div id="path-list">
+                </div>
+        </div>
+
+        <button id="clear-btn">Xóa lộ trình</button>
+        
+        <button id="toggle-metro-btn">🚇 Hiện mạng lưới Metro</button>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/utils.js"></script> <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

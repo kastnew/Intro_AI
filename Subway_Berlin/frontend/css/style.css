@@ -1,0 +1,129 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#map {
+    height: 100vh;
+    width: 100%;
+    z-index: 1;
+}
+
+#sidebar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 350px;
+    max-height: 90vh;
+    background: white;
+    z-index: 1000;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow-y: auto;
+}
+
+.header h1 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 24px;
+}
+
+.controls {
+    margin-top: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#instruction {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+#clear-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#clear-btn:hover {
+    background: #c0392b;
+}
+
+/* Style cho danh sách lộ trình */
+.step-item {
+    padding: 10px;
+    border-left: 3px solid #3498db;
+    margin-bottom: 10px;
+    background: #f1f7ff;
+    font-size: 13px;
+}
+
+/* Style cho nút Bật/Tắt Metro */
+#toggle-metro-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: #2c3e50; /* Màu xanh đen */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#toggle-metro-btn:hover {
+    background: #34495e;
+}
+
+/* Class được thêm vào bằng JS khi layer đang bật */
+#toggle-metro-btn.active {
+    background: #27ae60; /* Màu xanh lá */
+}
+
+#toggle-metro-btn.active:hover {
+    background: #2ecc71;
+}
+
+.terminal-box {
+    background-color: #1e1e1e; /* Nền xám đen giống VSCode */
+    color: #4af626; /* Chữ màu xanh lá hacker */
+    font-family: 'Courier New', Courier, monospace; /* Bắt buộc dùng monospace để căn lề chuẩn */
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto; /* Cho phép cuộn ngang nếu text quá dài */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    border: 1px solid #333;
+    white-space: pre; /* Giữ nguyên toàn bộ khoảng trắng và dấu xuống dòng */
+}
