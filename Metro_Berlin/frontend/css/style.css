@@ -1,0 +1,108 @@
+/* Reset cơ bản */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { height: 100vh; overflow: hidden; background-color: #f4f6f8; color: #333; }
+
+.app-container { display: flex; height: 100vh; width: 100vw; }
+
+/* Sidebar */
+.sidebar { 
+    width: 400px; 
+    background: #ffffff; 
+    padding: 20px; 
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
+    overflow-y: auto; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 15px; 
+    z-index: 1000;
+}
+
+.app-title { font-size: 1.5rem; color: #2c3e50; }
+.app-desc { font-size: 0.9rem; color: #7f8c8d; margin-bottom: 10px; }
+
+/* Form Controls */
+.form-group { margin-bottom: 15px; display: flex; flex-direction: column; gap: 5px; }
+.form-row { display: flex; gap: 10px; }
+.half { flex: 1; }
+label { font-weight: 600; font-size: 0.9rem; color: #34495e; }
+
+.input-group { display: flex; gap: 5px; }
+input[type="text"], input[type="time"], input[type="number"] {
+    flex: 1; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.95rem;
+}
+input[readonly] { background-color: #f9f9f9; cursor: not-allowed; }
+
+/* Buttons */
+button { border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: all 0.2s; }
+.btn-pick { padding: 8px 12px; background: #ecf0f1; border: 1px solid #ccc; }
+.btn-pick:hover, .btn-pick.active { background: #d0d3d4; }
+.btn-primary { width: 100%; padding: 12px; background: #2980b9; color: white; font-size: 1rem; margin-top: 10px; }
+.btn-primary:hover { background: #2471a3; }
+.btn-secondary { background: #e74c3c; color: white; }
+.btn-small { padding: 5px 10px; font-size: 0.8rem; margin-top: 5px; }
+
+/* Blocked List */
+.block-manager { background: #fdf2e9; padding: 10px; border-radius: 5px; border: 1px solid #fae5d3; }
+.blocked-list { list-style: none; font-size: 0.85rem; margin-top: 5px; }
+.blocked-list li { background: #fff; padding: 5px; margin-bottom: 5px; border-radius: 3px; border-left: 3px solid #e74c3c; display: flex; justify-content: space-between;}
+.empty-msg { color: #999; font-style: italic; border: none !important; background: transparent !important; }
+.remove-block { color: red; cursor: pointer; font-weight: bold; }
+
+/* Results */
+.hidden { display: none !important; }
+.summary-box { background: #e8f8f5; padding: 15px; border-radius: 5px; border-left: 4px solid #1abc9c; margin-bottom: 15px; }
+.segments-list { display: flex; flex-direction: column; gap: 10px; }
+.segment-card { background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 5px; position: relative; }
+.segment-card.ride { border-left: 4px solid #3498db; }
+.segment-card.walk { border-left: 4px solid #f1c40f; }
+.segment-card.wait { border-left: 4px solid #95a5a6; }
+
+/* Map Area */
+.map-area { flex: 1; height: 100%; }
+#map { width: 100%; height: 100%; }
+
+/* Utilities */
+.status-msg { margin-top: 10px; font-size: 0.9rem; font-weight: bold; color: #d35400; text-align: center; }
+
+/* Nổi các nút điều khiển lên trên bản đồ */
+.map-area { position: relative; }
+.map-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000; /* Đảm bảo nằm trên Leaflet Map */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-map-control {
+    padding: 10px 15px;
+    background: white;
+    border: 2px solid rgba(0,0,0,0.2);
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    color: #2c3e50;
+}
+
+.btn-map-control:hover { background: #f8f9fa; }
+
+/* Trạng thái khi nút được bật */
+.btn-map-control.active {
+    background: #e8f8f5;
+    border-color: #1abc9c;
+    color: #16a085;
+}
+
+/* Trang trí nhãn tên nhà ga (Tooltip) */
+.station-tooltip {
+    background-color: #ffffff;
+    color: #2c3e50;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    font-size: 13px;
+    padding: 4px 8px;
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berlin Metro Routing - A* TEG</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h1 class="app-title">🚇 Berlin Metro Routing</h1>
+            <p class="app-desc">Tối ưu hóa đường đi với A* & Time-Expanded Graph</p>
+
+            <form id="routing-form">
+                <div class="form-group">
+                    <label>Điểm xuất phát:</label>
+                    <div class="input-group">
+                        <input type="text" id="start-input" placeholder="Nhập tọa độ hoặc click bản đồ..." readonly required>
+                        <button type="button" id="btn-pick-start" class="btn-pick" title="Chọn trên bản đồ">📍</button>
+                    </div>
+                    <input type="hidden" id="start-lat"><input type="hidden" id="start-lon">
+                </div>
+
+                <div class="form-group">
+                    <label>Điểm đến:</label>
+                    <div class="input-group">
+                        <input type="text" id="end-input" placeholder="Nhập tọa độ hoặc click bản đồ..." readonly required>
+                        <button type="button" id="btn-pick-end" class="btn-pick" title="Chọn trên bản đồ">🚩</button>
+                    </div>
+                    <input type="hidden" id="end-lat"><input type="hidden" id="end-lon">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Giờ xuất phát:</label>
+                        <input type="time" id="start-time" value="08:00" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>Số lần chuyển tối đa:</label>
+                        <input type="number" id="max-transfers" value="5" min="0" max="10">
+                    </div>
+                </div>
+
+                <div class="form-group block-manager">
+                    <label>🛡️ Trạm / Tuyến bị khóa (Click phải trên bản đồ):</label>
+                    <ul id="blocked-list" class="blocked-list">
+                        <li class="empty-msg">Chưa có trạm/tuyến nào bị khóa.</li>
+                    </ul>
+                    <button type="button" id="btn-clear-blocks" class="btn-secondary btn-small">Xóa tất cả chặn</button>
+                </div>
+
+                <button type="submit" id="btn-find-route" class="btn-primary">🔍 Tìm đường tối ưu</button>
+            </form>
+
+            <hr>
+
+            <div id="results-container" class="hidden">
+                <h3>Thống kê hành trình</h3>
+                <div id="route-summary" class="summary-box">
+                    </div>
+                
+                <h3>Chi tiết chặng đi</h3>
+                <div id="route-segments" class="segments-list">
+                    </div>
+            </div>
+            
+            <div id="status-message" class="status-msg"></div>
+        </aside>
+
+        <main class="map-area">
+            <div class="map-controls">
+                <button id="toggle-network" class="btn-map-control">🚆 Hiện tất cả mạng lưới tàu</button>
+                <button id="toggle-stations" class="btn-map-control">⚫ Hiện tất cả nhà ga</button>
+            </div>
+            
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
